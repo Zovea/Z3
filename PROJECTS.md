@@ -1,6 +1,6 @@
 # What belongs in Z3?
 
-Mike's October 20 Dev 3 project record calls for one Bun backend and controls for each app. For the first download, the useful slice is a library that finds something and an editor that can cut it. One person can also change the library or the clipper without rebuilding the other project's source.
+One Bun program can search the captions from a rehearsal, list the recordings in a folder, and ask an encoder to cut a video. The editor and the Windows mixer still have their own windows. Each folder below owns one part of that setup.
 
 | Project | What fits in the Bun process | What runs beside it |
 | --- | --- | --- |
@@ -13,23 +13,23 @@ Mike's October 20 Dev 3 project record calls for one Bun backend and controls fo
 
 ## What else is a fit?
 
-The December 3 pass covered the project directories in Dev 2 and the D-local working copies. These are candidates in order of how directly they extend the first release.
+The six folders above ship together. The following projects live outside the download.
 
-- **MusicStreamingManager.** Its plain JavaScript already reads local playlists, removes duplicates, merges tracks and exports playlists. This is the closest next library feature. Its service-account transfers are a separate project, with live provider writes still unresolved.
-- **SpaceRipper.** The disk map is already a Bun app. Its useful addition here would be answering “what is taking up space in my media folder?” Reuse the scanner against the folder the person chooses. The existing archive and file-management operations deserve their own explicit controls.
+- **MusicStreamingManager** can combine two old playlists, remove duplicates and export the result. Mike's request to move one playlist between streaming services was a one-time job. Service work waits until he has moved his complete liked playlist to YouTube. The existing playlist tools stay available separately.
+- **SpaceRipper** can answer “what is taking up space in my recordings folder?” with its Bun disk map. Before considering a Z3 merge, Mike wants to test it himself, use it regularly, and ask agents to use it to show him things on his own disk. Development continues in the separate project.
 - **HLSEngine.** Its Node code and FFmpeg pipeline save permitted HLS recordings. UniClipper and UniRipper already handle some of those sources. A sensible first comparison is one permitted playlist where the existing clipper falls short. Node-to-Bun compatibility for this engine still needs a real run.
-- **Chartism and Cross-System Navigator.** Reading or displaying a diagram or report is feasible. D-local Navigator already runs a Bun server. Its cross-machine panels depend on the owner's machines and SuperMCP.
-- **TranscriptLib2.** D-local contains two transcript checkouts with different source trees. This build uses the Dev 2 library. Comparing useful changes would improve the existing module without creating a second library for users.
+- **Chartism and Cross-System Navigator.** Cross-System Navigator already runs a Bun server. It could display diagrams and reports. Its cross-machine panels depend on the owner's machines and SuperMCP.
+- **TranscriptLib2.** There are two versions of the transcript project with different source trees. Z3 ships TranscriptLib. A change from the other version can be proposed in the existing library folder.
 
 ## Other projects in the inventory
 
 | Projects | Why they live separately for now |
 | --- | --- |
 | Weaver, UsageTray, MWB-ScrollCatcher | Native widgets, an account-aware Windows tray app, and input forwarding between PCs each depend on a desktop or configured devices. |
-| SuperMCP and its D-local working copies, Orchestrator, IdleCompact, Rage-Eval | They run a particular agent environment or maintain its history. A friend can use Z3's commands with their own agent. |
+| SuperMCP, Orchestrator, IdleCompact, Rage-Eval | They run a particular agent environment or maintain its history. A friend can use Z3's commands with their own agent. |
 | Android and Andriod, FireTV-Game-Hook-Preview, TwitchContinuity | A phone app, TV app and browser extension run in their own hosts. The shared engine could serve them where the project calls for it. |
 | Aestra and Lemon-Studio, Puck, Unripper-Extras | The first two are complete native audio workstations. Puck's reusable audio work has an owner in SpeakerBlast. Extras contains earlier work and proposals to evaluate within UniRipper. |
 | Audio-Video-File, EpicMafia-Personal, Ultimafia, Reinstall-Manager, If-Hacked, T3Code-Contributions and T3Code-builds | Media studies, game projects, machine-specific recovery work and contributions to other software have independent audiences. |
 | Backup, retired folders, build worktrees and support directories | These contain earlier copies, tooling or generated output. The maintained project is the one to contribute to. |
 
-The project definitions come from the October 13 Bun framework case, Dev 3 requirements 9–11, the UniClipper version lineage, and the UniRipper, TranscriptLib, NoteShot, SpeakerBlast and Navigator case records. The candidate descriptions come from each project's own source or project record. The personal case files and personal libraries stay outside this distribution.
+The [decision notes](DECISIONS.md) trace the original Bun question, the choice of editor window and how the portable apps handle someone else's files. Each example links back to the published history or code.
