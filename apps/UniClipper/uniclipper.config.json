@@ -1,0 +1,44 @@
+{
+  "protocol": "uniclipper",
+  "protocolName": "UniClipper Protocol",
+  "controlPort": 8769,
+  "verbKey": "UniClipper",
+  "verbLabel": "Open with UniClipper",
+  "videoVerbLabel": "Open with UniClipper",
+  "audioVerbLabel": "Open with UniClipper",
+  "videoExtensions": [
+    ".mp4",
+    ".mkv",
+    ".webm",
+    ".mov",
+    ".avi",
+    ".m4v",
+    ".flv"
+  ],
+  "audioExtensions": [
+    ".mp3",
+    ".m4a",
+    ".wav",
+    ".flac",
+    ".aac",
+    ".ogg",
+    ".opus"
+  ],
+  "mediaExtensions": [
+    ".mp4",
+    ".mkv",
+    ".webm",
+    ".mov",
+    ".avi",
+    ".m4v",
+    ".flv",
+    ".mp3",
+    ".m4a",
+    ".wav",
+    ".flac",
+    ".aac",
+    ".ogg",
+    ".opus"
+  ]
+}
+

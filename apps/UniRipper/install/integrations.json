@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "protocol": {
+    "scheme": "unirip",
+    "description": "URL:UniRipper Protocol",
+    "icon": "\"{AppRoot}\\install\\uniripper.ico\",0",
+    "command": "\"{Launcher}\" \"%1\""
+  },
+  "fileAssociations": [
+    {
+      "name": "audio",
+      "extensions": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".wma", ".aac"],
+      "parent": { "key": "UniRipper", "label": "UniRipper", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0" },
+      "verbs": [
+        { "key": "Instrumental", "label": "Make Instrumental", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0", "command": "\"{Launcher}\" instrumental \"%1\"" },
+        { "key": "RipAllStems", "label": "Rip Stems", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0", "command": "\"{Launcher}\" stem \"%1\" 1" }
+      ]
+    },
+    {
+      "name": "video",
+      "extensions": [".mp4", ".mkv", ".avi", ".mov", ".webm", ".wmv", ".flv", ".m4v"],
+      "parent": { "key": "UniRipper", "label": "UniRipper", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0" },
+      "verbs": [
+        { "key": "Remux", "label": "Remux", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0", "command": "\"{WScript}\" //B //Nologo \"{AppRoot}\\uniremux-hidden.vbs\" \"%1\"" },
+        { "key": "Instrumental", "label": "Make Instrumental", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0", "command": "\"{Launcher}\" instrumental \"%1\"" },
+        { "key": "RipAllStems", "label": "Rip Stems", "icon": "\"{AppRoot}\\install\\uniripper.ico\",0", "command": "\"{Launcher}\" stem \"%1\" 1" }
+      ]
+    }
+  ],
+  "pathShim": {
+    "directory": "%USERPROFILE%\\.local\\bin",
+    "addToUserPath": true,
+    "files": [
+      {
+        "name": "uniripper.cmd",
+        "content": "@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0uniripper-dispatch.ps1\" %*\r\nexit /b %errorlevel%\r\n"
+      },
+      {
+        "name": "uniripper-dispatch.ps1",
+        "content": "param([Parameter(Position=0,ValueFromRemainingArguments=$true)][string[]]$Arguments)\r\n& \"{AppRoot}\\UniRipper.ps1\" @Arguments\r\nexit $LASTEXITCODE\r\n"
+      }
+    ]
+  }
+}

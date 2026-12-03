@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "outputs": {
+    "video": "%USERPROFILE%\\Downloads",
+    "audio": "%USERPROFILE%\\Downloads",
+    "instrumental": "%USERPROFILE%\\Downloads",
+    "stems": "%USERPROFILE%\\Downloads\\UniRipper Stems",
+    "remux": ""
+  },
+  "tools": {
+    "root": "tools",
+    "demucs": ""
+  },
+  "credentials": {
+    "cookiesFile": ""
+  },
+  "behavior": {
+    "openOutputFolder": true,
+    "holdOnError": true
+  },
+  "quality": {
+    "defaultProfile": "compatible",
+    "videoProfiles": ["compatible", "best"]
+  },
+  "discovery": {
+    "localFirst": true,
+    "candidateCount": 5,
+    "minimumAutoSelectConfidence": 0.85,
+    "enumerateRemote": true,
+    "maxLocalFiles": 5000,
+    "localRoots": ["%USERPROFILE%\\Music"]
+  },
+  "privacy": {
+    "retainJobManifests": true,
+    "retainToolOutput": false
+  },
+  "download": {
+    "stallWarnSeconds": 30,
+    "stallAbortSeconds": 120,
+    "liveMaxDurationSeconds": 0
+  }
+}

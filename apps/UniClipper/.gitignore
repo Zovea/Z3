@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist_electron/
+Quarantine/
+pending_url.txt
+*.log
+build_log.txt
+bin/*.exe
+
+bin/*.exe*
+bin/*.nightly
+
+AGENTS.local.md
+share/

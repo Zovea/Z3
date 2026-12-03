@@ -1,0 +1,82 @@
+{
+  "name": "electronclipper",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "electron": "electron .",
+    "start": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && set ELECTRONCLIPPER_USE_VITE=1&& npm run electron\"",
+    "start:app": "electron .",
+    "start:prod": "npm run build && electron .",
+    "test": "node --test",
+    "test:player": "node --test media_player.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "autoprefixer": "^10.4.23",
+    "concurrently": "^9.1.2",
+    "electron": "43.2.0",
+    "electron-builder": "^26.4.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "wait-on": "^8.0.2"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "debug": "^4.4.3",
+    "hls.js": "^1.6.15",
+    "lucide-react": "^0.478.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwind-merge": "^3.0.4"
+  },
+  "build": {
+    "appId": "com.uniclipper.app",
+    "productName": "UniClipper",
+    "win": {
+      "target": "portable",
+      "icon": "public/uniclipper.ico"
+    },
+    "directories": {
+      "output": "dist_electron"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "jobs.js",
+      "launch_input.js",
+      "yt_dlp_runner.js",
+      "process_runner.js",
+      "local_media.js",
+      "media_policy.js",
+      "control_server.js",
+      "app_log.js",
+      "uniclipper.config.json",
+      "public/uniclipper.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/",
+        "to": "bin/",
+        "filter": ["yt-dlp.exe", "ffmpeg.exe", "ffprobe.exe", "deno.exe", "uniclipper-agent-clip.ps1", "THIRD-PARTY.md"]
+      }
+    ],
+    "protocols": {
+      "name": "UniClipper Protocol",
+      "schemes": [
+        "uniclipper"
+      ]
+    }
+  }
+}
