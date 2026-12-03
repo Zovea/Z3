@@ -1,6 +1,6 @@
 # What belongs in Z3?
 
-One Bun program can search the captions from a rehearsal, list the recordings in a folder, and ask an encoder to cut a video. The editor and the Windows mixer still have their own windows. Each folder below owns one part of that setup.
+One Bun program can search a YouTube video's captions, list the recordings in a folder, and ask an encoder to cut a video. The editor and the Windows mixer still have their own windows. Each folder below owns one part of that setup.
 
 | Project | What fits in the Bun process | What runs beside it |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ The six folders above ship together. The following projects live outside the dow
 | Audio-Video-File, EpicMafia-Personal, Ultimafia, Reinstall-Manager, If-Hacked, T3Code-Contributions and T3Code-builds | Media studies, game projects, machine-specific recovery work and contributions to other software have independent audiences. |
 | Backup, retired folders, build worktrees and support directories | These contain earlier copies, tooling or generated output. The maintained project is the one to contribute to. |
 
-The [decision notes](DECISIONS.md) trace the original Bun question, the choice of editor window and how the portable apps handle someone else's files. Each example links back to the published history or code.
+The [decision notes](DECISIONS.md) trace the original Bun question, the choice of editor window, and what goes in the download and where it saves files on a friend's computer. Each example links back to the published history or code.
