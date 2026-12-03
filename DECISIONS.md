@@ -48,7 +48,7 @@ Personal settings were a separate decision. In his November 30 request about han
 
 In an October 10 conversation, Mike asked whether "a single bun instance can power most if not all of the stack?" He also asked whether the tools could keep different interfaces. UniRipper's history records a working Windows Bun port and the separate PowerShell version that ships. On the phone, saving a shared link directly as an MP3 was still an open goal. [UniRipper history, stage 3](apps/UniRipper/HISTORY.md) · [How the shared Windows version starts](apps/UniRipper/FOR-YOUR-AGENT.md)
 
-A December 2 check ran two existing functions in one Bun process. UniRipper listed two sample videos while TranscriptLib found a caption at 0:03. Separately, a Bun phone controller can talk to SpeakerBlast's Windows mixer. Those examples explain why a combined program is plausible. The broader idea includes the media library, the clipper, NoteShot's annotated screenshots, SpeakerBlast's audio controls and Navigator. The two apps included in this repo can each be studied and built on today.
+A December 2 check ran two existing functions in one Bun process. UniRipper listed two sample videos while TranscriptLib found a caption at 0:03. Separately, a Bun phone controller can talk to SpeakerBlast's Windows mixer. Those examples explain why a combined program is plausible. The broader idea includes the media library, the clipper, NoteShot's annotated screenshots, SpeakerBlast's audio controls and Navigator. The current Z3 builds and included project folders are described in the [project list](PROJECTS.md).
 
 **Ask about your project.** "Which of my tasks could share the same running program? Which one actually needs its own window or a device on my computer?"
 

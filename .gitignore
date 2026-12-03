@@ -1,0 +1,6 @@
+/assets/*.zip
+/dist/
+**/bin/Debug/
+**/bin/Release/
+**/obj/
+**/node_modules/

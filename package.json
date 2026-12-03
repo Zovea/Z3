@@ -1,0 +1,6 @@
+{
+  "name": "z3",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "bun main.ts" }
+}

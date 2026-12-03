@@ -1,33 +1,45 @@
-# Why I Built It This Way
+# Z3
 
-I was showing a friend how I use two tools I built. We gave his free ChatGPT the project, and he could ask about the part that interested him. He could learn how to cut a video, then ask why making a simple clip needed a desktop app in the first place.
+Z3 brings independent tools into one portable Windows program. Start with a recording: find it in your media library, search its captions, and cut the part you want to share. Each tool has its own folder, and Z3 runs the shared commands in one Bun process.
 
-I kept the source and the history together so you can do that here. Use an app, find the decision behind it, or take the idea in a different direction. On November 30, when I asked for these histories, I said the point was to "present the options as choices and navigate the choices through the history."
+## Open it
 
-## Start with a question
+Download **Z3.exe** from [Releases](https://github.com/Zovea/Z3/releases). Put it in any folder and double-click it. The menu can open the original UniClipper editor, export a clip, import or search captions, and work with notes inside PNG pictures. The download includes Bun and the media tools. Windows users can also choose **Z3-full.exe** for the SpeakerBlast mixer and UniRipper's full portable commands, including stems.
 
-| If you're wondering... | Start here |
+The first time you choose a feature that uses a native tool, Z3 unpacks that tool into your Windows profile. The library and settings also belong to your profile. Moving the executable leaves your library in place. Set `PORTABLE_TOOLS_DATA` to choose another data folder. A source ZIP from GitHub contains the project files for developers.
+
+## Use it with an agent
+
+Ask: “I have a video from rehearsal. Show me how to keep seconds 2 through 4, then show me the library command that finds the new file.” The menu and command line use the same functions.
+
+```text
+Z3.exe media list "C:\My Recordings"
+Z3.exe clipper cut "C:\My Recordings\rehearsal.mp4" 2 4 "C:\My Recordings\drum-fill.mp4"
+Z3.exe library search "count silently"
+Z3.exe noteshot read "C:\My Pictures\take.png"
+```
+
+A person who wants to see and adjust the cut can choose **Open the UniClipper editor** instead. The [decision notes](DECISIONS.md) explain why the editor kept its own window and what happened when it tried to make faster cuts.
+
+## Work on one project
+
+| Folder | What a change there affects |
 | --- | --- |
-| Would a browser tab work for my idea? Why did the clipper switch from Tauri to Electron? | [What kind of window did the editor need?](DECISIONS.md#window) |
-| Why would I wait longer for a ten-second clip to save? | [What went wrong with the faster cut?](DECISIONS.md#cut) |
-| How would I know whether my app is actually doing anything? | [What should a download tell me?](DECISIONS.md#progress) |
-| What should I send a friend so it works on their PC? | [What goes in the download?](DECISIONS.md#sharing) |
-| Can I build one tool on its own and decide later whether to combine it with others? | [Which parts could share Bun?](DECISIONS.md#bun) |
+| [TranscriptLib](apps/TranscriptLib) | Caption import, search and readable transcripts |
+| [UniClipper](apps/UniClipper) | Preview, cuts and export |
+| [UniRipper](apps/UniRipper) | Whole recordings, media listing, MP3 and stems |
+| [NoteShot](apps/NoteShot) | Region capture and notes stored in PNGs |
+| [Navigator](apps/Navigator) | The menu and local file listing |
+| [SpeakerBlast](apps/SpeakerBlast) | Windows playback, routing and mixer state |
 
-**Try asking your agent** "I'm making a tool that marks good takes during band practice. A browser tab would be fine for rehearsal. Read the window decision here. What work would I save by using a tab? What might I miss if I later wanted to open a recording straight from my desktop? Show me what came from the project and which part is your advice."
+Fork the repo, change the folder you care about, and open a pull request describing the behavior you want. For example, a new caption search option belongs under `apps/TranscriptLib` and a different local encoding choice belongs under `apps/UniClipper`. Each app exposes its own entry point. The root `main.ts` connects them. The [project list](PROJECTS.md) explains what already runs together and which Dev 2 and D-local projects would be useful next.
 
-## Use either tool
+## Run from source
 
-**UniClipper** keeps part of a video. In the portable Windows app, drop in a file or paste a link. Play to the start of the moment and press **I**. At the end press **O**, then choose **Clip It**. [Instructions](apps/UniClipper/START-HERE.md) · [Project history](apps/UniClipper/HISTORY.md) · [Guide for an agent](apps/UniClipper/FOR-YOUR-AGENT.md)
+With Bun installed, run `bun main.ts` for the menu. A source-only checkout can list local media, import local VTT captions, search a library, and read or write PNG notes. For example, change into `apps/TranscriptLib` and run `bun index.ts list` to use that project alone. Screenshots require Windows. Native actions in the combined program use the packaged assets.
 
-**UniRipper** keeps a whole recording as audio or video. Its stem tool can split a song into vocals, drums, bass and other instruments. If the only thing you want is an MP3, you can skip the song splitter. [Instructions](apps/UniRipper/START-HERE.md) · [Project history](apps/UniRipper/HISTORY.md) · [Guide for an agent](apps/UniRipper/FOR-YOUR-AGENT.md)
+To rebuild the download from your fork, run the matching release executable with `build-assets assets` from the source folder. This copies the embedded native packages into that folder. Use a clean assets folder so no existing packages are overwritten. Then run `bun build/rebuild.ts` or `bun build/rebuild.ts --full`. The result goes in `dist`. A change to a native app also needs a new native package. Use UniClipper's [build guide](apps/UniClipper/FOR-YOUR-AGENT.md) or SpeakerBlast's `build.ps1`. The root `build/pack.ps1` accepts the built clipper folder, the portable ripper ZIP and the built mixer folder, packages them and builds the executable.
 
-Each folder contains the complete published source for that tool. The GitHub source ZIP contains the code and guides. The portable Windows builds also include the programs that process the media. You can work on either source folder independently.
+On December 3, a copy of the Windows executable running in a new folder with no Bun on the command path imported local captions, found a phrase at 0:03, exported two seconds of a video, and listed that new clip without restarting. A separate check wrote and read back a Unicode note in a PNG. Testing used local sample files. Audio playback on physical speakers and a live region capture are unverified in this distribution.
 
-## Add your own idea
-
-Start with one moment from using it. What were you trying to do? Which options did you actually try? What happened that made you pick one? Save your words, the result and the tradeoff beside the code while you still remember them. If an agent suggests another option later, date that suggestion so the next reader knows when it entered the picture. That gives them something specific to ask about when their circumstances differ from yours.
-
-## The versions collected here
-
-This December 3, 2026 snapshot includes [UniClipper at d6141d4](https://github.com/Zovea/UniClipper-Portable/tree/d6141d4619638338673b28982f85c378d125579e) and [UniRipper at 9a7f573](https://github.com/Zovea/UniRipper-Portable/tree/9a7f573c63533779de839913e1bcb649765d72b7). The [decision notes](DECISIONS.md) sit beside the original histories, which retain their authors' draft labels.
+The original public versions of [UniClipper](https://github.com/Zovea/UniClipper-Portable/tree/d6141d4619638338673b28982f85c378d125579e) and [UniRipper](https://github.com/Zovea/UniRipper-Portable/tree/9a7f573c63533779de839913e1bcb649765d72b7) remain available independently.
