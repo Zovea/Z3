@@ -1,43 +1,33 @@
-# Z3
+# Why I Built It This Way
 
-These are tools I built with AI agents over the past year. I wanted to show a friend how I use them. I gave his free ChatGPT a link to the project, and he could ask his own questions about the same files I use to explain it. This repo puts two of those projects side by side. You can read or work on either one on its own.
+I was showing a friend how I use two tools I built. We gave his free ChatGPT the project, and he could ask about the part that interested him. He could learn how to cut a video, then ask why making a simple clip needed a desktop app in the first place.
 
-**Try this with your own agent.** “I have a video of band practice. I want to keep the ten seconds where the drummer changes the beat. Which tool would I use? Walk me through it like I've never opened the app. Then show me where you found the instructions.”
+I kept the source and the history together so you can do that here. Use an app, find the decision behind it, or take the idea in a different direction. On November 30, when I asked for these histories, I said the point was to "present the options as choices and navigate the choices through the history."
 
-## Pick a job
+## Start with a question
 
-| What you want to do | Where to start |
+| If you're wondering... | Start here |
 | --- | --- |
-| Keep ten seconds of a video | [UniClipper’s instructions](apps/UniClipper/START-HERE.md). Drop a file into the Windows app or paste a link. Play to the start of the moment, press **I**, play to the end, press **O**, then choose **Clip It**. |
-| Save a whole song or video, or hear just the drums | [UniRipper’s instructions](apps/UniRipper/START-HERE.md). It can save the whole recording as an MP3 or MP4. Its stem tool separates tracks such as vocals, bass and drums. |
+| Would a browser tab work for my idea? Why did the clipper switch from Tauri to Electron? | [What kind of window did the editor need?](DECISIONS.md#window) |
+| Why would I wait longer for a ten-second clip to save? | [What went wrong with the faster cut?](DECISIONS.md#cut) |
+| How would I know whether my app is actually doing anything? | [What should a download tell me?](DECISIONS.md#progress) |
+| What should I send a friend so it works on their PC? | [What goes in the download?](DECISIONS.md#sharing) |
+| Can I build one tool on its own and decide later whether to combine it with others? | [Which parts could share Bun?](DECISIONS.md#bun) |
 
-Those instructions describe the portable Windows apps. The folders here contain their source and guides. GitHub’s **Download ZIP** gives you that source. The portable builds include the programs that do the media work. Each agent guide lists what its app needs.
+**Try asking your agent** "I'm making a tool that marks good takes during band practice. A browser tab would be fine for rehearsal. Read the window decision here. What work would I save by using a tab? What might I miss if I later wanted to open a recording straight from my desktop? Show me what came from the project and which part is your advice."
 
-## How the two projects were built
+## Use either tool
 
-UniClipper started with an irritating extra step. To keep a few seconds, I had to wait for the whole video to download. The editor lets me preview the source and choose the part I want. A later decision concerned the first frame. The quick way to cut could start in the wrong place. Re-encoding the selected part took longer and gave me the cut I asked for. [Read the clipping history](apps/UniClipper/HISTORY.md).
+**UniClipper** keeps part of a video. In the portable Windows app, drop in a file or paste a link. Play to the start of the moment and press **I**. At the end press **O**, then choose **Clip It**. [Instructions](apps/UniClipper/START-HERE.md) · [Project history](apps/UniClipper/HISTORY.md) · [Guide for an agent](apps/UniClipper/FOR-YOUR-AGENT.md)
 
-UniRipper grew out of a different habit. Sometimes I want the whole song so I can pull apart the drums or vocals. The song splitter brings a lot of files with it. That led to a very ordinary decision about sharing the app. A friend's browser could download one ZIP, even when downloading the whole folder ran into a file-count limit. [Read the ripping history](apps/UniRipper/HISTORY.md).
+**UniRipper** keeps a whole recording as audio or video. Its stem tool can split a song into vocals, drums, bass and other instruments. If the only thing you want is an MP3, you can skip the song splitter. [Instructions](apps/UniRipper/START-HERE.md) · [Project history](apps/UniRipper/HISTORY.md) · [Guide for an agent](apps/UniRipper/FOR-YOUR-AGENT.md)
 
-## Build something of your own
+Each folder contains the complete published source for that tool. The GitHub source ZIP contains the code and guides. The portable Windows builds also include the programs that process the media. You can work on either source folder independently.
 
-Open the folder of whichever app interests you. Each one has a guide for the person using it, a history of the decisions, instructions for an agent, and the source those instructions describe. The original history files mark their reconstructions as drafts. An agent can point to the current source when you want to check a detail. [Inside UniClipper](apps/UniClipper/FOR-YOUR-AGENT.md) · [Inside UniRipper](apps/UniRipper/FOR-YOUR-AGENT.md)
+## Add your own idea
 
-Here’s a question that works even if you've never written code. “What happens the first time I save a file? Show me where the app decides which folder to use.” UniClipper asks you and remembers your choice. UniRipper starts with your Downloads folder. Either choice might suit the thing you want to make. [UniClipper’s folder picker](apps/UniClipper/main.js) · [UniRipper’s defaults](apps/UniRipper/defaults/settings.default.json)
+Start with one moment from using it. What were you trying to do? Which options did you actually try? What happened that made you pick one? Save your words, the result and the tradeoff beside the code while you still remember them. If an agent suggests another option later, date that suggestion so the next reader knows when it entered the picture. That gives them something specific to ask about when their circumstances differ from yours.
 
-If your idea is a tool for marking good takes at band practice, start by telling your agent what you actually do today. Give it one recording and tell it what you want to be able to find after rehearsal. Ask which existing part it would reuse, what would have to be new, and how you'd know the result was right. You can build that idea in its own folder here.
+## The versions collected here
 
-## Where Bun fits
-
-I want the option to open one program and get to my library, UniRipper, UniClipper, NoteShot, SpeakerBlast and Navigator. Bun would run the shared parts. Each tool would keep the code and controls specific to its job. NoteShot can keep a comment inside the screenshot it describes. SpeakerBlast handles which speakers play and how loud they are. Navigator gives me a place to use those tools from a screen or an agent. Friends would use their own files and devices.
-
-Two small pieces have already run side by side in one Bun process. UniRipper listed two sample videos while TranscriptLib searched captions and found a line three seconds into a video. A separate Bun project already talks to the Windows SpeakerBlast mixer. A single executable for the whole collection is still an idea. The two complete public source snapshots below are independent of that work.
-
-## What’s in this snapshot
-
-On December 3, 2026, these were the published sources I gathered here. Each folder matches its linked version. My personal working copies live separately.
-
-| Folder | Published source |
-| --- | --- |
-| [apps/UniClipper](apps/UniClipper) | [UniClipper-Portable at d6141d4](https://github.com/Zovea/UniClipper-Portable/tree/d6141d4619638338673b28982f85c378d125579e) |
-| [apps/UniRipper](apps/UniRipper) | [UniRipper-Portable at 9a7f573](https://github.com/Zovea/UniRipper-Portable/tree/9a7f573c63533779de839913e1bcb649765d72b7) |
+This December 3, 2026 snapshot includes [UniClipper at d6141d4](https://github.com/Zovea/UniClipper-Portable/tree/d6141d4619638338673b28982f85c378d125579e) and [UniRipper at 9a7f573](https://github.com/Zovea/UniRipper-Portable/tree/9a7f573c63533779de839913e1bcb649765d72b7). The [decision notes](DECISIONS.md) sit beside the original histories, which retain their authors' draft labels.
