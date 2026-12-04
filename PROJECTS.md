@@ -13,12 +13,12 @@ One Bun program can search a YouTube video's captions, list the recordings in a 
 
 ## What else is a fit?
 
-The six folders above ship together. The following projects live outside the download.
+The six folders above ship together. The projects below are developed on their own until they're ready to join.
 
-- **MusicStreamingManager** can combine two old playlists, remove duplicates and export the result. Mike's request to move one playlist between streaming services was a one-time job. Service work waits until he has moved his complete liked playlist to YouTube. The existing playlist tools stay available separately.
-- **SpaceRipper** can answer “what is taking up space in my recordings folder?” with its Bun disk map. Before considering a Z3 merge, Mike wants to test it himself, use it regularly, and ask agents to use it to show him things on his own disk. Development continues in the separate project.
+- **MusicStreamingManager** can combine playlists, remove duplicates and export the result. Most of its streaming-service work was one-time jobs, so it stays a separate project.
+- **SpaceRipper** shows what is taking up space in a folder with its Bun disk map. It joins once I've tested it, use it regularly, and have agents use it to show me things on my own disk. Until then it's developed separately.
 - **HLSEngine.** Its Node code and FFmpeg pipeline save permitted HLS recordings. UniClipper and UniRipper already handle some of those sources. A sensible first comparison is one permitted playlist where the existing clipper falls short. Node-to-Bun compatibility for this engine still needs a real run.
-- **Chartism and Cross-System Navigator.** Cross-System Navigator already runs a Bun server. It could display diagrams and reports. Its cross-machine panels depend on the owner's machines and SuperMCP.
+- **Chartism and Cross-System Navigator.** Cross-System Navigator already runs a Bun server. It could display diagrams and reports. Its cross-machine panels depend on my machines and SuperMCP.
 - **TranscriptLib2.** There are two versions of the transcript project with different source trees. Z3 ships TranscriptLib. A change from the other version can be proposed in the existing library folder.
 
 ## Other projects in the inventory
@@ -26,10 +26,10 @@ The six folders above ship together. The following projects live outside the dow
 | Projects | Why they live separately for now |
 | --- | --- |
 | Weaver, UsageTray, MWB-ScrollCatcher | Native widgets, an account-aware Windows tray app, and input forwarding between PCs each depend on a desktop or configured devices. |
-| SuperMCP, Orchestrator, IdleCompact, Rage-Eval | They run a particular agent environment or maintain its history. A friend can use Z3's commands with their own agent. |
+| SuperMCP, Orchestrator, IdleCompact, Rage-Eval | They run a particular agent environment or maintain its history. Anyone can call Z3's commands from their own agent. |
 | Android and Andriod, FireTV-Game-Hook-Preview, TwitchContinuity | A phone app, TV app and browser extension run in their own hosts. The shared engine could serve them where the project calls for it. |
 | Aestra and Lemon-Studio, Puck, Unripper-Extras | The first two are complete native audio workstations. Puck's reusable audio work has an owner in SpeakerBlast. Extras contains earlier work and proposals to evaluate within UniRipper. |
 | Audio-Video-File, EpicMafia-Personal, Ultimafia, Reinstall-Manager, If-Hacked, T3Code-Contributions and T3Code-builds | Media studies, game projects, machine-specific recovery work and contributions to other software have independent audiences. |
 | Backup, retired folders, build worktrees and support directories | These contain earlier copies, tooling or generated output. The maintained project is the one to contribute to. |
 
-The [decision notes](DECISIONS.md) trace the original Bun question, the choice of editor window, and what goes in the download and where it saves files on a friend's computer. Each example links back to the published history or code.
+The [decision notes](DECISIONS.md) trace the original Bun question, the choice of editor window, and what goes in the download and where it saves files on someone else's computer. Each example links back to the published history or code.

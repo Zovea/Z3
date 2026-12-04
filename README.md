@@ -1,44 +1,63 @@
 # Z3
 
-I put these tools in one repo so I could send a friend one link. Say your rehearsal video is online. From one Windows menu you can save the whole recording as an MP3 or open the clip editor and keep just the two bars before the drums come in. Bun is the JavaScript runtime packed inside the download. It runs the menu and calls each tool. The clip editor has its own window, and FFmpeg does the video encoding. If you only want one of those ideas, its source and history are here to take apart.
+Z3 is a list of features attached to one Bun runtime. I make small tools for the things I do every day and use them with agents: save audio from a link, pull a video's transcript, search it, cut a clip, keep a note inside a screenshot, and send sound to my speakers. Here they live in one repo. You can run them all from one executable, or build and change any one of them on its own. This probably isn't the ideal way to build software. It is a feasible way to build around, and each project keeps the history of why it ended up the way it is.
 
-## What can I do with it?
+## What it does
 
-| What you want to do | Where to start | In Z3.exe or Z3-full.exe? |
+The way I use these is to tell an agent what I want, and the agent runs the command. You can run the same commands yourself, or pick them from the menu.
+
+| Feature | What I tell an agent | Command |
 | --- | --- | --- |
-| Find the moment somebody said “bring the keys back” in a YouTube video. | Import that video's captions in **TranscriptLib**, or a saved `.vtt` caption file for it, then search for the words. Each match gives the time and a link that opens the video at that moment. | Both. |
-| Save a recording, or cut a piece for somebody to hear. | **UniRipper** saves a recording from a link as an MP3 from the menu, or as a video with `Z3.exe ripper video <link>`. **UniClipper** lets you mark the start and end, saves the clip, and opens the folder that holds it. | Both. Z3-full.exe also splits a song into parts such as vocals and drums. |
-| Show a collaborator the mixer setting you changed. | **NoteShot** saves a comment inside a PNG. Send the picture and the note travels with it. | Both include notes and Windows screen capture. Writing and reading a note in an existing PNG passed the release check. Capturing a new region still needs a live check. |
-| See which speakers a mix is going to. | Open **SpeakerBlast** to choose outputs and levels. With the mixer already open, an agent can read its current state. | Only Z3-full.exe includes the mixer. Listening through physical speakers still needs a live check in this release. |
+| Save audio or video from a link | "Go get this song off YouTube as an MP3." | `Z3.exe ripper mp3 <link>` or `Z3.exe ripper video <link>` |
+| Pull a YouTube video's captions into a local library | "Dump the transcript for this video." | `Z3.exe library import <YouTube link>`, or `library captions <YouTube link> <file.vtt>` for a caption file you already saved |
+| Write a readable transcript | "Make me a guide from that video." The agent works from the transcript Z3 writes. | `Z3.exe library readable <video id>` |
+| Find words in the library. Each match comes back with a time and a link that opens the video at that moment. | | `Z3.exe library search <words>` |
+| List the media in a folder | | `Z3.exe media list [folder]` |
+| Cut a clip | | `Z3.exe clipper cut <video> <start seconds> <end seconds> <new.mp4>`, or `clipper open` for the editor |
+| Keep a note inside a PNG | The note travels with the picture. | `Z3.exe noteshot annotate <png> <new.png> <note>`, `noteshot read <png>`, `noteshot capture <new.png> [note]` |
+| Open the speaker mixer, or read what it's doing | | `Z3.exe speakerblast open`, `speakerblast state` |
+| List the files in a folder | | `Z3.exe navigator files [folder]` |
 
-**Navigator** draws the menu and lists the files in a folder.
+Run `Z3.exe help` for the full list. Open Z3.exe with no arguments for the menu.
 
-When I downloaded a long video, my complaint to the agent was “it was just flickering when pointed at a vod which isn't helpful”. UniRipper now records what the downloader was doing and any error it returned. You can read the complaint, see what changed, and ask how your own tool could tell you whether a job finished. [Why the progress display changed](DECISIONS.md#progress)
+## What runs where
+
+The goal is for everything to run out of the one executable once it's built. Today Bun runs the menu, the transcript library, media listing, MP3 and video saving, clip cutting, PNG notes, file listing and reading the mixer's state. Some parts still run beside it:
+
+- The clip editor is UniClipper's Electron app. Z3 opens it in its own window.
+- The SpeakerBlast mixer is a C# Windows app. Z3 opens it and reads its state over its local control pipe.
+- NoteShot's region capture runs a PowerShell script.
+- UniRipper's full portable commands, including splitting a song into stems, run its original PowerShell app.
+- FFmpeg, yt-dlp and Demucs are bundled tools that Z3 calls.
 
 ## Open it
 
-Download **Z3.exe** from [Releases](https://github.com/Zovea/Z3/releases). Put it in any folder and double-click it. The menu can open the original UniClipper editor, export a clip, import or search captions, and work with notes inside PNG pictures. The download includes Bun and the media tools. Windows users can also choose **Z3-full.exe** for the SpeakerBlast mixer and UniRipper's full portable commands, including stems.
+Download **Z3.exe** from [Releases](https://github.com/Zovea/Z3/releases). Put it in any folder and double-click it. **Z3-full.exe** adds the SpeakerBlast mixer and UniRipper's full portable commands, including stems.
 
 The first time you choose a feature that uses a native tool, Z3 unpacks that tool into your Windows profile. The library and settings also belong to your profile. Moving the executable leaves your library in place. Set `PORTABLE_TOOLS_DATA` to choose another data folder. A source ZIP from GitHub contains the project files for developers.
 
-## Use it with an agent
-
-Give your agent this repo link and ask, **“I have a video of a keys rehearsal. How would Mike keep just the two bars I want to send the drummer? Walk me through the menu. Then show me what went wrong when he tried making cuts faster.”** You can do the same thing yourself. Open the UniClipper editor from the menu, mark the start with **I** and the end with **O**, press **Clip It**, and play the start of the saved file. [What went wrong with the faster cut?](DECISIONS.md#cut) · [UniClipper's history](apps/UniClipper/HISTORY.md)
-
-If you'd rather start with a song, ask, **“Which download lets me hear my drum part on its own? Show me what comes bundled and where the files go.”** UniClipper and UniRipper each keep the guide from their original portable repo, notes for your agent on how the app is built, and a history of what changed. The guides describe the standalone apps. [UniRipper's guide](apps/UniRipper/START-HERE.md) · [UniRipper's agent notes](apps/UniRipper/FOR-YOUR-AGENT.md) · [UniClipper's guide](apps/UniClipper/START-HERE.md) · [UniClipper's agent notes](apps/UniClipper/FOR-YOUR-AGENT.md)
-
-For a read-only audio example, ask **“Which outputs does the running mixer report, and at what level?”** The command is `Z3.exe speakerblast state`. If the mixer is closed, there is no reading. Control playback, outputs and volume in the SpeakerBlast window.
-
-To try these examples, put Z3.exe, your rehearsal.mp4 and your annotated take.png in one folder and open Command Prompt there. The first command saves seconds 2 through 4 as a new video. The next lists media in that folder. The last two search captions you've imported and print the note in your picture.
+To try the commands, put Z3.exe, a video and a PNG in one folder and open Command Prompt there:
 
 ```text
-Z3.exe clipper cut "rehearsal.mp4" 2 4 "drum-fill.mp4"
+Z3.exe clipper cut "video.mp4" 2 4 "clip.mp4"
 Z3.exe media list "."
-Z3.exe library search "count silently"
-Z3.exe noteshot read "take.png"
+Z3.exe library search "your words"
+Z3.exe noteshot read "screenshot.png"
 ```
 
-A person who wants to see and adjust the cut can choose **Open the UniClipper editor** instead. The [decision notes](DECISIONS.md) explain why the editor kept its own window and what happened when it tried to make faster cuts.
+The first line saves seconds 2 through 4 as a new video. The search only finds captions you've already imported.
+
+## Why it's built this way
+
+Each project keeps its history: what I asked for, what went wrong and what changed. That's the part worth pointing an agent at. You can ask it about a choice and get an answer from what actually happened instead of a guess.
+
+- [Why the clip editor moved from Tauri to Electron](DECISIONS.md#window)
+- [Why cuts are re-encoded instead of copied](DECISIONS.md#cut)
+- [Why UniRipper shows the downloader's progress and errors](DECISIONS.md#progress). My complaint at the time was “it was just flickering when pointed at a vod which isn't helpful”.
+- [What goes in the download](DECISIONS.md#sharing)
+- [Which parts could share Bun](DECISIONS.md#bun)
+
+UniClipper and UniRipper also keep the guide from their original portable repos, notes for your agent on how each app is built, and a history of what changed. The guides describe the standalone apps. [UniRipper's guide](apps/UniRipper/START-HERE.md) · [UniRipper's agent notes](apps/UniRipper/FOR-YOUR-AGENT.md) · [UniRipper's history](apps/UniRipper/HISTORY.md) · [UniClipper's guide](apps/UniClipper/START-HERE.md) · [UniClipper's agent notes](apps/UniClipper/FOR-YOUR-AGENT.md) · [UniClipper's history](apps/UniClipper/HISTORY.md)
 
 ## Work on one project
 
@@ -51,7 +70,7 @@ A person who wants to see and adjust the cut can choose **Open the UniClipper ed
 | [Navigator](apps/Navigator) | The menu and local file listing |
 | [SpeakerBlast](apps/SpeakerBlast) | Windows playback, routing and mixer state |
 
-To try a different idea, copy or fork the repo and start in the folder that owns the job. A caption search option belongs in TranscriptLib. A different way to cut a video belongs in UniClipper. Each folder has an entry point you can run independently. The root `main.ts` connects those entry points to the menu. To share a change back, fork the repo, put one change on its own branch, and open a pull request that tells the reviewer what you tried, what they should open, and what result you saw. The [project list](PROJECTS.md) shows what ships and which ideas still live in their own projects.
+To try a different idea, copy or fork the repo and start in the folder that owns the job. A caption search option belongs in TranscriptLib. A different way to cut a video belongs in UniClipper. Each folder has an entry point you can run independently. The root `main.ts` connects those entry points to the menu. To share a change back, fork the repo, put one change on its own branch, and open a pull request that says what you tried, what the reviewer should open, and what result you saw. The [project list](PROJECTS.md) shows what ships and which projects are still developed on their own.
 
 ## Run from source
 
